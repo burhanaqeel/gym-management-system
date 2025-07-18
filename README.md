@@ -86,7 +86,7 @@
 
 ### Clone the repository
 ```bash
-git clone https://github.com/yourusername/gympro.git
+git clone https://github.com/burhanaqeel/GymManagementSystem.git
 cd gympro
 ```
 
