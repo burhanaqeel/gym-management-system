@@ -87,7 +87,7 @@
 ### Clone the repository
 ```bash
 git clone https://github.com/burhanaqeel/GymManagementSystem.git
-cd gympro
+Extract and open downloaded folder in vscode or any editor
 ```
 
 ### Backend Setup
