@@ -2,8 +2,6 @@
 
 A MERN-stack management app for gyms with several branches. An owner registers the gym, signs in, and manages each branch's members, trainers and class schedule from a single dashboard.
 
-[Quick start](#quick-start) · [Features](#features) · [API](#api) · [Project structure](#project-structure) · [MIT license](LICENSE)
-
 ## Features
 
 - **Branches.** Add and remove gym locations. All other data belongs to a branch.
@@ -89,3 +87,7 @@ frontend/
 ## Built with
 
 React 18, React Router, Chart.js, Axios, Node.js, Express, MongoDB, Mongoose and JSON Web Tokens.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
