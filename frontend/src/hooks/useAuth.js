@@ -96,7 +96,7 @@ export const AuthProvider = ({ children }) => {
   const register = async (userData) => {
     setIsLoading(true);
     try {
-      const response = await fetch('http://localhost:5001/api/register-my-gym', {
+      const response = await fetch('http://localhost:5001/api/register-my-gym/submit', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
