@@ -2,6 +2,8 @@
 
 A MERN-stack management app for gyms with several branches. An owner registers the gym, signs in, and manages each branch's members, trainers and class schedule from a single dashboard.
 
+![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=flat&logo=mongodb&logoColor=white) ![Express](https://img.shields.io/badge/Express-000000?style=flat&logo=express&logoColor=white) ![React](https://img.shields.io/badge/React-20232A?style=flat&logo=react&logoColor=61DAFB) ![Node.js](https://img.shields.io/badge/Node.js-5FA04E?style=flat&logo=nodedotjs&logoColor=white) [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat)](LICENSE)
+
 ## Features
 
 - **Branches.** Add and remove gym locations. All other data belongs to a branch.
