@@ -1,261 +1,91 @@
-# GymPro | Modern Gym Management System
+# GymPro
 
-<div align="center">
-  <img src="frontend/public/gymfavicon.png" alt="GymPro Logo" width="150" height="150">
-  <br>
-  <h3>🏋️‍♂️ Streamline Your Gym Business Operations 🏋️‍♀️</h3>
-  <p><strong>A comprehensive MERN stack solution for gym owners</strong></p>
-  
-  <p>
-    <a href="#-key-features">Features</a> •
-    <a href="#-tech-stack">Tech Stack</a> •
-    <a href="#-installation">Installation</a> •
-    <a href="#-usage">Usage</a> •
-    <a href="#-project-structure">Structure</a> •
-    <a href="#-api-endpoints">API</a> •
-    <a href="#-license">License</a>
-  </p>
-</div>
+A MERN-stack management app for gyms with several branches. An owner registers the gym, signs in, and manages each branch's members, trainers and class schedule from a single dashboard.
 
-## ✨ Key Features
+[Quick start](#quick-start) · [Features](#features) · [API](#api) · [Project structure](#project-structure) · [MIT license](LICENSE)
 
-- **🏢 Multi-Branch Management**
-  - Operate and monitor multiple gym locations from a single dashboard
-  - Track performance metrics across all branches
+## Features
 
-- **👥 Member Management**
-  - Comprehensive member profiles with subscription tracking
-  - Payment history and membership status monitoring
-  - Automated renewal notifications and due date tracking
+- **Branches.** Add and remove gym locations. All other data belongs to a branch.
+- **Members.** Profiles, membership plans, payment history and subscription renewal.
+- **Trainers.** Profiles with specializations, salary records and payment history.
+- **Classes.** Schedule classes, assign trainers and mark classes as completed.
+- **Dashboard and reports.** Branch totals and Chart.js charts.
+- **Security.** JWT authentication, bcrypt password hashing, Helmet security headers and API rate limiting.
 
-- **👨‍🏫 Trainer Management**
-  - Detailed trainer profiles with specialization tracking
-  - Salary management and performance monitoring
-  - Member assignment and scheduling
+## Quick start
 
-- **📅 Class Scheduling**
-  - Create and manage fitness classes
-  - Track attendance and popularity
-  - Instructor assignment
+You need Node.js 16 or later and a MongoDB database, either local or on MongoDB Atlas.
 
-- **💰 Financial Tracking**
-  - Revenue tracking by branch, membership type, and time period
-  - Expense management and profit analysis
-  - Subscription plan management
-
-- **📊 Reporting & Analytics**
-  - Customizable dashboards with key performance indicators
-  - Member acquisition and retention metrics
-  - Revenue and growth trends
-
-- **🔒 Secure Authentication**
-  - JWT-based authentication system
-  - Role-based access control
-  - Secure password handling with bcrypt
-
-## 🛠️ Tech Stack
-
-### Frontend
-- **React 18** - Modern UI library with hooks and context API
-- **React Router 6** - Client-side routing with nested routes
-- **React Icons** - Beautiful icon library for intuitive UI
-- **Formik & Yup** - Form handling and validation
-- **Chart.js** - Interactive data visualization
-- **Axios** - HTTP client for API requests
-- **React Toastify** - Toast notifications
-- **React DatePicker** - Date selection components
-
-### Backend
-- **Node.js** - JavaScript runtime environment
-- **Express 4** - Fast, unopinionated web framework
-- **MongoDB** - NoSQL database for flexible data storage
-- **Mongoose** - Elegant MongoDB object modeling
-- **JWT** - Secure authentication with JSON Web Tokens
-- **bcrypt.js** - Password hashing for security
-- **Helmet** - Security headers for Express
-- **Express Rate Limit** - API rate limiting
-- **Morgan** - HTTP request logger
-
-## 📋 Prerequisites
-
-- Node.js (v16+)
-- MongoDB (v4+)
-- npm or yarn
-
-## 🚀 Installation
-
-### Clone the repository
-```bash
-git clone https://github.com/burhanaqeel/GymManagementSystem.git
-Extract and open downloaded folder in vscode or any editor
+```sh
+git clone https://github.com/burhanaqeel/gym-management-system.git
+cd gym-management-system
 ```
 
-### Backend Setup
-```bash
+Start the API on port 5001:
+
+```sh
 cd backend
 npm install
-
-# Create a .env file with the following variables:
-# PORT=5001
-# MONGODB_URI=your_mongodb_connection_string
-# JWT_SECRET=your_jwt_secret
-# JWT_EXPIRES_IN=30d
-# NODE_ENV=development
-
-# Start the server
 npm run dev
 ```
 
-### Frontend Setup
-```bash
+The API reads these values from `backend/.env`:
+
+```env
+PORT=5001
+MONGODB_URI=mongodb://localhost:27017/gympro
+JWT_SECRET=replace-with-a-long-random-string
+JWT_EXPIRES_IN=30d
+NODE_ENV=development
+```
+
+Start the React app in a second terminal:
+
+```sh
 cd frontend
 npm install
 npm start
 ```
 
-The application will be available at `http://localhost:3000`
+Open [http://localhost:3000](http://localhost:3000), register a gym, then add your first branch.
 
-## 💻 Usage
+## API
 
-### Authentication
-1. Register as a gym owner with your gym details
-2. Log in with your credentials
-3. Set up your first branch
+All routes except registration and login need an `Authorization: Bearer <token>` header.
 
-### Managing Members
-- Add new members with subscription details
-- Track payment history and membership status
-- Search and filter members by various criteria
+| Method | Route | Purpose |
+| --- | --- | --- |
+| `POST` | `/api/register-my-gym/submit` | Register a gym and its owner |
+| `POST` | `/api/register-my-gym/login` | Sign in and receive a JWT |
+| `GET` | `/api/my-gym/details` | Current gym profile |
+| `GET` `POST` | `/api/branches` | List or create branches |
+| `DELETE` | `/api/branches/:branchId` | Delete a branch |
+| `GET` `POST` | `/api/branches/:branchId/members` | List or add members |
+| `PUT` | `/api/branches/:branchId/members/:memberId/renew` | Renew a subscription |
+| `GET` `POST` | `/api/branches/:branchId/trainers` | List or add trainers |
+| `GET` `POST` | `/api/branches/:branchId/trainers/:trainerId/payments` | Trainer salary payments |
+| `GET` `POST` | `/api/branches/:branchId/schedule` | List or schedule classes |
+| `PUT` | `/api/branches/:branchId/schedule/:classId/complete` | Mark a class as completed |
 
-### Managing Trainers
-- Create trainer profiles with specialization details
-- Assign trainers to members
-- Track trainer performance and salary
+Members and trainers also support `GET`, `PUT` and `DELETE` on `/:memberId` and `/:trainerId`. Classes support `PUT` and `DELETE` on `/:classId`.
 
-### Scheduling Classes
-- Create fitness classes with date, time, and description
-- Assign trainers to classes
-- Monitor class attendance and popularity
+## Project structure
 
-### Financial Management
-- Track revenue from memberships and other services
-- Monitor expenses including trainer salaries
-- Generate financial reports for analysis
-
-## 📂 Project Structure
-
-```
-gympro/
-├── backend/                  # Backend API
-│   ├── config/               # Configuration files
-│   ├── controllers/          # Request handlers
-│   │   ├── branchController.js
-│   │   ├── gymDetailsController.js
-│   │   ├── gymRegistrationHandler.js
-│   │   ├── memberController.js
-│   │   ├── scheduleController.js
-│   │   └── trainerController.js
-│   ├── middleware/           # Custom middleware
-│   │   ├── authMiddleware.js
-│   │   └── errorMiddleware.js
-│   ├── models/               # MongoDB schemas
-│   │   ├── Branch.js
-│   │   ├── GymRegistrationInfo.js
-│   │   ├── Member.js
-│   │   ├── Payment.js
-│   │   ├── ScheduledClass.js
-│   │   └── Trainer.js
-│   ├── routes/               # API routes
-│   ├── utils/                # Utility functions
-│   │   └── apiFeatures.js
-│   └── server.js             # Entry point
-├── frontend/                 # React frontend
-│   ├── public/               # Static files
-│   └── src/
-│       ├── hooks/            # Custom React hooks
-│       │   └── useAuth.js
-│       ├── pages/            # Page components
-│       │   ├── DashboardScreen.jsx
-│       │   ├── LoginPage.jsx
-│       │   ├── Members.jsx
-│       │   ├── NotFound.jsx
-│       │   ├── RegisterPage.jsx
-│       │   ├── Reports.jsx
-│       │   ├── ScheduleClass.jsx
-│       │   ├── Trainers.jsx
-│       │   └── WelcomePage.jsx
-│       ├── styles/           # CSS styles
-│       ├── App.js            # Main component
-│       └── index.js          # Entry point
-├── .gitignore                # Git ignore file
-└── README.md                 # Project documentation
+```text
+backend/
+  server.js        Express app, security middleware and route mounting
+  config/          MongoDB connection
+  controllers/     Request handlers for each resource
+  models/          Mongoose schemas: Branch, Member, Trainer, Payment, ScheduledClass, GymRegistrationInfo
+  routes/          Express routers
+  middleware/      JWT auth and error handling
+frontend/
+  src/pages/       Dashboard, Members, Trainers, ScheduleClass, Reports, Login and Register
+  src/hooks/       useAuth for session handling
+  src/styles/      Page styles
 ```
 
-## 🔌 API Endpoints
+## Built with
 
-### Authentication
-- `POST /api/register-my-gym` - Register a new gym
-- `POST /api/register-my-gym/login` - Login as gym owner
-
-### Gym & Branch Management
-- `GET /api/my-gym` - Get gym owner details
-- `GET /api/branches` - Get all branches
-- `POST /api/branches` - Create a new branch
-- `DELETE /api/branches/:id` - Delete a branch
-
-### Member Management
-- `GET /api/branches/:branchId/members` - Get all members for a branch
-- `POST /api/branches/:branchId/members` - Add a new member
-- `PUT /api/branches/:branchId/members/:id` - Update a member
-- `DELETE /api/branches/:branchId/members/:id` - Delete a member
-
-### Trainer Management
-- `GET /api/branches/:branchId/trainers` - Get all trainers for a branch
-- `POST /api/branches/:branchId/trainers` - Add a new trainer
-- `PUT /api/branches/:branchId/trainers/:id` - Update a trainer
-- `DELETE /api/branches/:branchId/trainers/:id` - Delete a trainer
-
-### Class Scheduling
-- `GET /api/branches/:branchId/schedule` - Get all scheduled classes
-- `POST /api/branches/:branchId/schedule` - Create a new class
-- `PUT /api/branches/:branchId/schedule/:id` - Update a class
-- `DELETE /api/branches/:branchId/schedule/:id` - Delete a class
-
-## 🔒 Environment Variables
-
-Create a `.env` file in the backend directory:
-
-```
-PORT=5001
-MONGODB_URI=your_mongodb_connection_string
-JWT_SECRET=your_jwt_secret
-JWT_EXPIRES_IN=30d
-NODE_ENV=development
-```
-
-## 🧪 Testing
-
-```bash
-# Backend tests
-cd backend
-npm test
-
-# Frontend tests
-cd frontend
-npm test
-```
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
----
-
-<div align="center">
-  <p>
-    <strong>GymPro</strong> - Elevate your gym management experience
-  </p>
-  <p>
-    Built with ❤️ using the MERN stack
-  </p>
-</div> 
+React 18, React Router, Chart.js, Axios, Node.js, Express, MongoDB, Mongoose and JSON Web Tokens.
